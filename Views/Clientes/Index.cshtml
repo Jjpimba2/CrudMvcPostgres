@@ -1,0 +1,66 @@
+﻿@model IEnumerable<CrudMvcPostgres.Models.Cliente>
+
+<div class="container mt-4">
+    <h2>Lista de Usuários</h2>
+    <a asp-action="Create" class="btn btn-primary mb-3">Adicionar novo usuário</a>
+
+    <table class="table table-bordered text-center">
+        <thead class="table-light">
+        <tr>
+            <th>Id</th>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Telefone</th>           
+            <th>Data Cadastro</th>
+            <th>Ações</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.nome</td>
+                <td>@item.email</td>
+                <td>@item.Telefone</td>
+                <td>@item.dt_Cadastro.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-success btn-sm">Modificar</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Eliminar</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+
+
+<!--
+
+Antigo modelo visual - simples
+
+
+
+<h2>Lista de Clientes</h2>
+<a href="/Clientes/Create">Novo Cliente</a>
+<table>
+    <tr>
+        <th>Nome</th>
+        <th>Email</th>
+        <th>Data Cadastro</th>
+        <th>Ações</th>
+    </tr>
+    
+    {
+        <tr>
+            
+            <td>
+                <--a asp-controller="Clientes" asp-action="Create">Novo Cliente</--a>
+                <--a asp-controller="Clientes" asp-action="Edit" asp-route-id=".Id">Editar</--a>
+                <--a asp-controller="Clientes" asp-action="Delete" asp-route-id=".Id">Excluir</--a>
+            </td>
+        </tr>
+    }
+</table>
+-->

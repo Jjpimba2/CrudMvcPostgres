@@ -1,0 +1,12 @@
+@model CrudMvcPostgres.Models.Cliente
+
+<h2>Novo Cliente</h2>
+<form asp-action="Create" method="post">
+    <label>Nome</label>
+    <input asp-for="nome" />
+    <label>Email</label>
+    <input asp-for="email" />
+    <label>Telefone</label>
+    <input asp-for="Telefone" />
+    <button type="submit">Salvar</button>
+</form>
